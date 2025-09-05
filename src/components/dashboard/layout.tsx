@@ -39,7 +39,7 @@ export function DashboardLayout({ children, title, description, headerActions }:
   }
 
   return (
-    <div className="h-screen flex overflow-hidden bg-gray-100">
+    <div className="h-screen flex overflow-hidden bg-gray-100 dark:bg-background">
       <DashboardSidebar />
       
       <div className="flex flex-col w-0 flex-1 overflow-hidden md:ml-64">

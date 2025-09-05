@@ -16,20 +16,20 @@ export function DashboardHeader({ title, description, children }: DashboardHeade
   const { subscription } = useAuthStore();
 
   const getUsageColor = (percentage: number) => {
-    if (percentage >= 90) return 'text-red-600 bg-red-50';
-    if (percentage >= 75) return 'text-yellow-600 bg-yellow-50';
-    return 'text-green-600 bg-green-50';
+    if (percentage >= 90) return 'text-red-600 bg-red-50 dark:text-red-400 dark:bg-red-900/20';
+    if (percentage >= 75) return 'text-yellow-600 bg-yellow-50 dark:text-yellow-400 dark:bg-yellow-900/20';
+    return 'text-green-600 bg-green-50 dark:text-green-400 dark:bg-green-900/20';
   };
 
   return (
-    <div className="border-b border-gray-200 bg-white px-4 py-4 sm:px-6 lg:px-8">
+    <div className="border-b border-gray-200 dark:border-border bg-white dark:bg-card px-4 py-4 sm:px-6 lg:px-8">
       <div className="flex items-center justify-between">
         <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-bold leading-7 text-gray-900 sm:truncate">
+          <h1 className="text-2xl font-bold leading-7 text-gray-900 dark:text-foreground sm:truncate">
             {title}
           </h1>
           {description && (
-            <p className="mt-1 text-sm text-gray-500">{description}</p>
+            <p className="mt-1 text-sm text-gray-500 dark:text-muted-foreground">{description}</p>
           )}
         </div>
 

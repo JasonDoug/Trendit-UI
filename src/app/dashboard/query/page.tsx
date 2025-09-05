@@ -40,11 +40,22 @@ interface QueryResult {
 }
 
 export default function QueryPage() {
+  const [activeQueryTab, setActiveQueryTab] = useState<'advanced' | 'recent' | 'top'>('advanced');
   const [activeTab, setActiveTab] = useState<'posts' | 'comments'>('posts');
   const [filters, setFilters] = useState<QueryFilters>({
     limit: 50,
     sort_by: 'score',
     sort_order: 'desc',
+  });
+  const [recentParams, setRecentParams] = useState({
+    limit: 20,
+    subreddit: '',
+    min_score: 0,
+  });
+  const [topParams, setTopParams] = useState({
+    limit: 20,
+    subreddit: '',
+    timeframe_hours: 24,
   });
   const [results, setResults] = useState<QueryResult | null>(null);
   const [loading, setLoading] = useState(false);

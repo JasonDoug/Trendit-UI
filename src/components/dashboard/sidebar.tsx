@@ -32,11 +32,13 @@ import {
   Layout,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 const navigation = [
   { name: 'Overview', href: '/dashboard', icon: Home },
   { name: 'Collection Jobs', href: '/dashboard/jobs', icon: Database },
   { name: 'Scenarios', href: '/dashboard/scenarios', icon: Layout },
+  { name: 'Data Browser', href: '/dashboard/data', icon: Search },
   { name: 'Query Data', href: '/dashboard/query', icon: Search },
   { name: 'Analytics', href: '/dashboard/analytics', icon: BarChart3 },
   { name: 'Export Data', href: '/dashboard/export', icon: Download },
@@ -56,24 +58,25 @@ export function DashboardSidebar() {
   const getTierColor = (tier: string) => {
     switch (tier?.toLowerCase()) {
       case 'pro':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-200';
       case 'enterprise':
-        return 'bg-purple-100 text-purple-800';
+        return 'bg-purple-100 text-purple-800 dark:bg-purple-900/20 dark:text-purple-200';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-gray-100 text-gray-800 dark:bg-gray-800/20 dark:text-gray-200';
     }
   };
 
   const Sidebar = ({ className = '' }: { className?: string }) => (
-    <div className={cn('flex h-full flex-col overflow-y-auto border-r border-gray-200 bg-white', className)}>
+    <div className={cn('flex h-full flex-col overflow-y-auto border-r bg-background', className)}>
       {/* Logo */}
       <div className="flex h-16 shrink-0 items-center px-6">
-        <div className="flex items-center">
+        <div className="flex items-center flex-1">
           <div className="h-8 w-8 rounded-lg bg-gradient-to-r from-orange-500 to-blue-500 flex items-center justify-center">
             <span className="text-white font-bold text-sm">T</span>
           </div>
-          <span className="ml-3 text-xl font-bold text-gray-900">Trendit</span>
+          <span className="ml-3 text-xl font-bold text-foreground">Trendit</span>
         </div>
+        <ThemeToggle />
       </div>
 
       {/* Navigation */}
@@ -87,14 +90,14 @@ export function DashboardSidebar() {
               className={cn(
                 'group flex items-center px-2 py-2 text-sm font-medium rounded-md transition-colors',
                 isActive
-                  ? 'bg-orange-50 border-r-2 border-orange-500 text-orange-700'
-                  : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                  ? 'bg-accent border-r-2 border-primary text-accent-foreground'
+                  : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
               )}
             >
               <item.icon
                 className={cn(
                   'mr-3 h-5 w-5 flex-shrink-0',
-                  isActive ? 'text-orange-500' : 'text-gray-400 group-hover:text-gray-500'
+                  isActive ? 'text-primary' : 'text-muted-foreground group-hover:text-accent-foreground'
                 )}
               />
               {item.name}
@@ -104,12 +107,12 @@ export function DashboardSidebar() {
       </nav>
 
       {/* User section */}
-      <div className="flex-shrink-0 border-t border-gray-200 p-4">
+      <div className="flex-shrink-0 border-t border-border p-4">
         <div className="space-y-3">
           {/* Subscription badge */}
           {subscription && (
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-gray-500">Plan</span>
+              <span className="text-xs font-medium text-muted-foreground">Plan</span>
               <Badge
                 variant="secondary"
                 className={cn('text-xs', getTierColor(subscription.tier))}
@@ -131,10 +134,10 @@ export function DashboardSidebar() {
                     </AvatarFallback>
                   </Avatar>
                   <div className="ml-3 text-left">
-                    <p className="text-sm font-medium text-gray-700 truncate">
+                    <p className="text-sm font-medium text-foreground truncate">
                       {user?.username || 'User'}
                     </p>
-                    <p className="text-xs text-gray-500 truncate">{user?.email}</p>
+                    <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
                   </div>
                 </div>
               </Button>
@@ -208,10 +211,10 @@ export function DashboardSidebar() {
       </div>
 
       {/* Mobile menu button */}
-      <div className="sticky top-0 z-10 flex-shrink-0 flex h-16 bg-white shadow md:hidden">
+      <div className="sticky top-0 z-10 flex-shrink-0 flex h-16 bg-background shadow md:hidden">
         <Button
           variant="ghost"
-          className="px-4 border-r border-gray-200 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 md:hidden"
+          className="px-4 border-r border-border text-muted-foreground focus:outline-none focus:ring-2 focus:ring-inset focus:ring-ring md:hidden"
           onClick={() => setSidebarOpen(true)}
         >
           <Menu className="h-6 w-6" />
@@ -221,7 +224,7 @@ export function DashboardSidebar() {
             <div className="w-full flex md:ml-0">
               <div className="relative w-full text-gray-400 focus-within:text-gray-600">
                 <div className="flex items-center h-full px-2">
-                  <span className="text-lg font-semibold text-gray-900">Trendit</span>
+                  <span className="text-lg font-semibold text-foreground">Trendit</span>
                 </div>
               </div>
             </div>

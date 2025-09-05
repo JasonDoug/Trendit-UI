@@ -277,18 +277,8 @@ export class TrenditAPI {
     limit?: number;
     offset?: number;
   }): Promise<any> {
-    // Try the advanced query endpoint first
-    try {
-      const response = await this.client.post('/api/query/posts', params);
-      return response.data;
-    } catch (error: any) {
-      // Fallback to data endpoint if query endpoint doesn't exist
-      if (error.response?.status === 404) {
-        const response = await this.client.post('/api/data/posts', params);
-        return response.data;
-      }
-      throw error;
-    }
+    const response = await this.client.post('/api/data/posts', params);
+    return response.data;
   }
 
   async queryComments(params: {
@@ -304,18 +294,39 @@ export class TrenditAPI {
     limit?: number;
     offset?: number;
   }): Promise<any> {
-    // Try the advanced query endpoint first
-    try {
-      const response = await this.client.post('/api/query/comments', params);
-      return response.data;
-    } catch (error: any) {
-      // Fallback to data endpoint if query endpoint doesn't exist
-      if (error.response?.status === 404) {
-        const response = await this.client.post('/api/data/comments', params);
-        return response.data;
+    const response = await this.client.post('/api/data/comments', params);
+    return response.data;
+  }
+
+  // Additional data endpoints from OpenAPI spec
+  async getRecentPosts(params: {
+    limit?: number;
+    subreddit?: string;
+    min_score?: number;
+  }): Promise<any> {
+    const queryParams = new URLSearchParams();
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined) {
+        queryParams.append(key, String(value));
       }
-      throw error;
-    }
+    });
+    const response = await this.client.get(`/api/data/posts/recent?${queryParams}`);
+    return response.data;
+  }
+
+  async getTopPosts(params: {
+    limit?: number;
+    subreddit?: string;
+    timeframe_hours?: number;
+  }): Promise<any> {
+    const queryParams = new URLSearchParams();
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined) {
+        queryParams.append(key, String(value));
+      }
+    });
+    const response = await this.client.get(`/api/data/posts/top?${queryParams}`);
+    return response.data;
   }
 
   // SQL endpoint doesn't exist in OpenAPI spec, so this will gracefully fail
